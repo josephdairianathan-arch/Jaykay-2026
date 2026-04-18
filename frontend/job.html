@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Post Job</title>
+</head>
+<body>
+
+<h2>Post a Job</h2>
+
+<form id="jobForm">
+    <input type="text" placeholder="Job Title" id="title" required><br><br>
+    <input type="text" placeholder="Company Name" id="company" required><br><br>
+    <input type="text" placeholder="Location" id="location" required><br><br>
+    <input type="text" placeholder="Salary" id="salary"><br><br>
+    <textarea placeholder="Job Description" id="description"></textarea><br><br>
+
+    <button type="submit">Post Job</button>
+</form>
+
+<script>
+document.getElementById("jobForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const data = {
+        title: document.getElementById("title").value,
+        company: document.getElementById("company").value,
+        location: document.getElementById("location").value,
+        salary: document.getElementById("salary").value,
+        description: document.getElementById("description").value
+    };
+
+    try {
+        const res = await fetch("http://localhost:5000/api/jobs", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        });
+
+        const result = await res.json();
+
+        console.log("JOB RESPONSE:", result);   // 👈 IMPORTANT
+
+        if(result.message){
+            alert(result.message);
+        } else {
+            alert("No message from server");
+        }
+
+    } catch (error) {
+        console.error("ERROR:", error);
+        alert("Something went wrong");
+    }
+});
+
+</script>
+
+</body>
+</html>

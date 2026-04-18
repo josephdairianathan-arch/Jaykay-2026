@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Search</title>
+</head>
+<body>
+
+<h2>Find Jobs</h2>
+
+<input type="text" id="search" placeholder="Search job title">
+<input type="text" id="location" placeholder="Location">
+
+<button onclick="loadJobs()">Search</button>
+
+<hr>
+
+<div id="jobList"></div>
+
+<script>
+async function loadJobs() {
+    const search = document.getElementById("search").value;
+    const location = document.getElementById("location").value;
+
+    let url = "http://localhost:5000/api/jobs?";
+
+    if (search) url += `search=${search}&`;
+    if (location) url += `location=${location}`;
+
+    const res = await fetch(url);
+    const jobs = await res.json();
+
+    const container = document.getElementById("jobList");
+    container.innerHTML = "";
+
+    jobs.forEach(job => {
+        const div = document.createElement("div");
+
+        div.innerHTML = `
+            <h3>${job.title}</h3>
+            <p><b>Company:</b> ${job.company}</p>
+            <p><b>Location:</b> ${job.location}</p>
+            <p><b>Salary:</b> ${job.salary}</p>
+            <p>${job.description}</p>
+
+            <button onclick="applyJob(${job.id})">Apply</button>
+            <hr>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+// 👇 ADD THIS FUNCTION HERE
+async function applyJob(jobId) {
+    const user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+        alert("Please login first");
+        return;
+    }
+
+    try {
+        const res = await fetch("http://localhost:5000/api/jobs/apply", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                job_id: jobId,
+                user_email: user.email   // 👈 auto from login
+            })
+        });
+
+        const result = await res.json();
+        alert(result.message);
+
+    } catch (error) {
+        console.error(error);
+        alert("Error applying job");
+    }
+}
+
+// 👇 THIS CALL MUST BE LAST
+loadJobs();
+</script>
+
+</body>
+</html>

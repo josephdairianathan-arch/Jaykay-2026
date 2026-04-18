@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wright Consultancy Services</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 50px;
+            background: white;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            margin: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .jobs {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .job-card {
+            display: inline-block;
+            width: 200px;
+            margin: 10px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Wright Consultancy Services</h2>
+</header>
+
+<div class="hero">
+    <h1>Find Your Dream Job</h1>
+    <p>Electrician | IT | Civil | Delivery | Security | HR</p>
+
+    <button class="btn" onclick="goLogin()">Login</button>
+    <button class="btn" onclick="goRegister()">Register</button>
+    <button class="btn" onclick="goJobs()">View Jobs</button>
+</div>
+
+<div class="jobs">
+    <h2>Popular Job Categories</h2>
+
+    <div class="job-card">Electrician</div>
+    <div class="job-card">Delivery</div>
+    <div class="job-card">Security</div>
+    <div class="job-card">IT Jobs</div>
+    <div class="job-card">Civil</div>
+    <div class="job-card">HR/Admin</div>
+</div>
+
+<script>
+function goLogin(){
+    window.location.href = "login.html";
+}
+
+function goRegister(){
+    window.location.href = "register.html";
+}
+
+function goJobs(){
+    window.location.href = "jobs.html";
+}
+</script>
+
+</body>
+</html>

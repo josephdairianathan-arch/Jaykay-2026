@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employer Dashboard</title>
+</head>
+<body>
+
+<h2>Applicant List</h2>
+<h3 id="welcome"></h3>
+
+<div id="appList"></div>
+
+<script>
+const user = JSON.parse(localStorage.getItem("user"));
+
+if (!user || user.role !== "employer") {
+    alert("Access denied");
+    window.location.href = "login.html";
+}
+
+document.getElementById("welcome").innerText =
+    "Welcome " + user.name;
+async function loadApplications() {
+    try {
+        const res = await fetch("http://localhost:5000/api/jobs/applications");
+        const data = await res.json();
+
+        const container = document.getElementById("appList");
+        container.innerHTML = "";
+
+        if(data.length === 0){
+            container.innerHTML = "<p>No applications yet</p>";
+            return;
+        }
+
+        data.forEach(app => {
+            const div = document.createElement("div");
+
+            div.innerHTML = `
+                <h3>${app.title}</h3>
+                <p><b>Company:</b> ${app.company}</p>
+                <p><b>Location:</b> ${app.location}</p>
+                <p><b>Applicant Email:</b> ${app.user_email}</p>
+                <p><b>Applied On:</b> ${app.created_at}</p>
+                <hr>
+            `;
+
+            container.appendChild(div);
+        });
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+loadApplications();
+</script>
+
+</body>
+</html>
